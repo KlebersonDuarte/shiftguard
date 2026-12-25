@@ -1,14 +1,10 @@
-// Sample data-access helpers used to exercise the security pipeline.
-// Every query uses placeholders; user input is never concatenated into SQL.
+// DEMO ONLY (insecure on purpose): user input concatenated into SQL.
+// The ShiftGuard pipeline must flag this and block the pull request.
 
 function findUserByEmail(db, email) {
-  return db.prepare('SELECT id, email, role FROM users WHERE email = ?').get(email);
-}
-
-function searchProductsByName(db, term) {
   return db
-    .prepare('SELECT id, name, price FROM products WHERE name LIKE ?')
-    .all(`%${term}%`);
+    .prepare("SELECT id, email, role FROM users WHERE email = '" + email + "'")
+    .get();
 }
 
-module.exports = { findUserByEmail, searchProductsByName };
+module.exports = { findUserByEmail };
