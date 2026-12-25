@@ -1,0 +1,20 @@
+rules:
+  - id: sql-built-with-string-concatenation
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      SQL query built with string concatenation or a template literal with
+      interpolation. Use parameterized queries (placeholders) so user input is
+      never treated as SQL. This is OWASP A03:2021 - Injection.
+    metadata:
+      owasp: "A03:2021 - Injection"
+      cwe: "CWE-89: Improper Neutralization of Special Elements used in an SQL Command"
+      references:
+        - https://owasp.org/Top10/A03_2021-Injection/
+    pattern-either:
+      - pattern: $DB.query("..." + $X + "...")
+      - pattern: $DB.query(`...${$X}...`)
+      - pattern: $DB.prepare("..." + $X + "...")
+      - pattern: $DB.prepare(`...${$X}...`)
+      - pattern: $DB.exec("..." + $X + "...")
+      - pattern: $DB.exec(`...${$X}...`)
