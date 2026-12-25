@@ -52,5 +52,6 @@ the author's own code. Never against third-party systems. See [ETHICS.md](ETHICS
 
 ## Status
 
-Part 1 in progress. See the project notes in the author's vault for the full
-requirements, architecture and decisions.
+Part 1 complete: `main` is green, and the demonstration pull request is blocked
+by the gate — Semgrep flags the SQL injection and Gitleaks flags the secret.
+Next: the OWASP Juice Shop lab (Part 2).
