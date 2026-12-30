@@ -2,6 +2,6 @@
   "name": "shiftguard-sample",
   "version": "0.1.0",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "description": "Minimal sample code used to exercise the ShiftGuard security pipeline."
 }
