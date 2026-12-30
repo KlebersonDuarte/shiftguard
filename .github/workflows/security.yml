@@ -89,3 +89,25 @@ jobs:
         uses: github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063 # v3
         with:
           sarif_file: trivy.sarif
+
+  dast:
+    name: Dynamic scan (ZAP baseline)
+    runs-on: ubuntu-latest
+    env:
+      ZAP: ghcr.io/zaproxy/zaproxy@sha256:fe2488fefce791fb4cb8588a19b0a3b055f50c66fb6fb729e0f91e3a2c9d88d8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Start sample app and run ZAP baseline
+        run: |
+          node src/server.js &
+          app_pid=$!
+          for i in $(seq 1 20); do
+            curl -sf http://localhost:3100/health >/dev/null && break
+            sleep 1
+          done
+          chmod -R a+rwX .zap
+          docker run --network host -v "$PWD/.zap:/zap/wrk:rw" "$ZAP" \
+            zap-baseline.py -t http://localhost:3100 -c rules.tsv -I
+          code=$?
+          kill "$app_pid" 2>/dev/null || true
+          exit $code
