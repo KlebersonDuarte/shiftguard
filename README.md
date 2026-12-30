@@ -40,9 +40,8 @@ push / pull request
 3. Dependency scanning (Trivy SCA) wired into the gate. Image scanning is
    deferred until the sample ships a container to build.
 4. Dynamic analysis (OWASP ZAP baseline) against a running sample app in CI.
-   ← current
-5. SARIF findings aggregator (planned in Go) that merges every tool's output into
-   one report.
+5. SARIF findings aggregator in Go that merges every tool's output into one
+   report and job summary. ← current
 6. Apply the reusable pipeline to a real project and fix the findings.
 7. Threat modeling (STRIDE) of one project.
 
@@ -69,6 +68,11 @@ the author's own code. Never against third-party systems. See [ETHICS.md](ETHICS
   security headers, tuned by `.zap/rules.tsv`. The demonstration pull request now
   trips **all four** stages — Gitleaks, Semgrep, Trivy and ZAP — while `main`
   stays green. This adds dynamic coverage that the static stages cannot give.
+- **Part 5 complete:** a Go SARIF aggregator (`tools/sarif-aggregator`, standard
+  library only) merges the scanners' SARIF outputs into one document and a
+  Markdown summary, surfaced by a `report` job in the GitHub job summary. It is
+  reporting-only, so it runs green on the demonstration pull request while the
+  four gates still block it. The deliberate language-diversity component.
 
-Next: a SARIF findings aggregator in Go (Part 5) — the deliberate
-language-diversity component.
+Next: apply the reusable pipeline to a real project and fix the findings
+(Part 6).
