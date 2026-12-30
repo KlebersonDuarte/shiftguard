@@ -34,9 +34,9 @@ push / pull request
 ## Delivery in parts
 
 1. **Repository foundation + SAST/secret gate** (Gitleaks + Semgrep with a custom
-   rule), proven by a deliberately insecure demonstration pull request. ← current
-2. OWASP Juice Shop lab: 5 challenges solved, each with a write-up mapped to the
-   OWASP Top 10.
+   rule), proven by a deliberately insecure demonstration pull request.
+2. [OWASP Juice Shop lab](writeups/): 5 challenges solved, each with a write-up
+   mapped to the OWASP Top 10. ← current
 3. Dependency and image scanning (Trivy).
 4. Dynamic analysis (OWASP ZAP baseline) in CI.
 5. SARIF findings aggregator (planned in Go) that merges every tool's output into
@@ -52,6 +52,11 @@ the author's own code. Never against third-party systems. See [ETHICS.md](ETHICS
 
 ## Status
 
-Part 1 complete: `main` is green, and the demonstration pull request is blocked
-by the gate — Semgrep flags the SQL injection and Gitleaks flags the secret.
-Next: the OWASP Juice Shop lab (Part 2).
+- **Part 1 complete:** `main` is green, and the demonstration pull request is
+  blocked by the gate — Semgrep flags the SQL injection and Gitleaks flags the
+  secret.
+- **Part 2 complete:** five OWASP Juice Shop challenges solved and documented in
+  [`writeups/`](writeups/), covering A01, A03, A04 and A07 of the OWASP Top 10
+  (2021). Each solve was verified against the application's own challenge API.
+
+Next: dependency and image scanning with Trivy (Part 3).
