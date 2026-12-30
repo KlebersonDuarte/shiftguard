@@ -57,3 +57,35 @@ jobs:
         uses: github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063 # v3
         with:
           sarif_file: semgrep.sarif
+
+  deps:
+    name: Dependency scan (Trivy SCA)
+    runs-on: ubuntu-latest
+    env:
+      TRIVY: aquasec/trivy@sha256:ab70a02200597efa04748f210f793936eb647cbcdb0ea69cc30b226d6f5a22c7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Trivy dependency scan (blocking)
+        run: >-
+          docker run --rm -v "$PWD:/scan" -v "$PWD/.trivycache:/root/.cache" "$TRIVY"
+          fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed --no-progress /scan
+      - name: Trivy SARIF report (best effort)
+        if: always()
+        continue-on-error: true
+        run: >-
+          docker run --rm -v "$PWD:/scan" -v "$PWD/.trivycache:/root/.cache" "$TRIVY"
+          fs --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --no-progress
+          --format sarif --output /scan/trivy.sarif /scan
+      - name: Upload SARIF as build artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: trivy-sarif
+          path: trivy.sarif
+          if-no-files-found: ignore
+      - name: Upload SARIF to code scanning (best effort)
+        if: always()
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063 # v3
+        with:
+          sarif_file: trivy.sarif
