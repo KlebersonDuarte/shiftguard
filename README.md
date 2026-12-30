@@ -36,8 +36,9 @@ push / pull request
 1. **Repository foundation + SAST/secret gate** (Gitleaks + Semgrep with a custom
    rule), proven by a deliberately insecure demonstration pull request.
 2. [OWASP Juice Shop lab](writeups/): 5 challenges solved, each with a write-up
-   mapped to the OWASP Top 10. ← current
-3. Dependency and image scanning (Trivy).
+   mapped to the OWASP Top 10.
+3. Dependency scanning (Trivy SCA) wired into the gate. Image scanning is
+   deferred until the sample ships a container to build. ← current
 4. Dynamic analysis (OWASP ZAP baseline) in CI.
 5. SARIF findings aggregator (planned in Go) that merges every tool's output into
    one report.
@@ -58,5 +59,9 @@ the author's own code. Never against third-party systems. See [ETHICS.md](ETHICS
 - **Part 2 complete:** five OWASP Juice Shop challenges solved and documented in
   [`writeups/`](writeups/), covering A01, A03, A04 and A07 of the OWASP Top 10
   (2021). Each solve was verified against the application's own challenge API.
+- **Part 3 complete:** a Trivy dependency-scanning (SCA) stage now blocks the
+  build on HIGH/CRITICAL vulnerable dependencies (covering OWASP A06:2021). The
+  demonstration pull request trips all three stages — Gitleaks, Semgrep and
+  Trivy — and `main` stays green.
 
-Next: dependency and image scanning with Trivy (Part 3).
+Next: dynamic analysis with the OWASP ZAP baseline (Part 4).

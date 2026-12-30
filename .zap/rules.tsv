@@ -1,0 +1,6 @@
+10020	FAIL	Anti-clickjacking header (X-Frame-Options / CSP frame-ancestors)
+10021	FAIL	X-Content-Type-Options header missing
+10038	FAIL	Content-Security-Policy header not set
+10063	FAIL	Permissions-Policy header not set
+10049	IGNORE	Non-Storable Content - benign, caused by Cache-Control: no-store
+90004	IGNORE	Cross-Origin-Embedder-Policy not required for this sample app
