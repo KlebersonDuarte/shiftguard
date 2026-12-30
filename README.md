@@ -38,8 +38,9 @@ push / pull request
 2. [OWASP Juice Shop lab](writeups/): 5 challenges solved, each with a write-up
    mapped to the OWASP Top 10.
 3. Dependency scanning (Trivy SCA) wired into the gate. Image scanning is
-   deferred until the sample ships a container to build. ← current
-4. Dynamic analysis (OWASP ZAP baseline) in CI.
+   deferred until the sample ships a container to build.
+4. Dynamic analysis (OWASP ZAP baseline) against a running sample app in CI.
+   ← current
 5. SARIF findings aggregator (planned in Go) that merges every tool's output into
    one report.
 6. Apply the reusable pipeline to a real project and fix the findings.
@@ -63,5 +64,11 @@ the author's own code. Never against third-party systems. See [ETHICS.md](ETHICS
   build on HIGH/CRITICAL vulnerable dependencies (covering OWASP A06:2021). The
   demonstration pull request trips all three stages — Gitleaks, Semgrep and
   Trivy — and `main` stays green.
+- **Part 4 complete:** an OWASP ZAP baseline (DAST) stage scans a running,
+  zero-dependency sample app (`src/server.js`) and blocks the build on missing
+  security headers, tuned by `.zap/rules.tsv`. The demonstration pull request now
+  trips **all four** stages — Gitleaks, Semgrep, Trivy and ZAP — while `main`
+  stays green. This adds dynamic coverage that the static stages cannot give.
 
-Next: dynamic analysis with the OWASP ZAP baseline (Part 4).
+Next: a SARIF findings aggregator in Go (Part 5) — the deliberate
+language-diversity component.
