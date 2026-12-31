@@ -41,8 +41,8 @@ push / pull request
    deferred until the sample ships a container to build.
 4. Dynamic analysis (OWASP ZAP baseline) against a running sample app in CI.
 5. SARIF findings aggregator in Go that merges every tool's output into one
-   report and job summary. ← current
-6. Apply the reusable pipeline to a real project and fix the findings.
+   report and job summary.
+6. Apply the pipeline to a real project and fix the findings. ← current
 7. Threat modeling (STRIDE) of one project.
 
 ## Scope and ethics
@@ -73,6 +73,12 @@ the author's own code. Never against third-party systems. See [ETHICS.md](ETHICS
   Markdown summary, surfaced by a `report` job in the GitHub job summary. It is
   reporting-only, so it runs green on the demonstration pull request while the
   four gates still block it. The deliberate language-diversity component.
+- **Part 6 complete:** the gate was applied to a real project,
+  [weather-currency-api](https://github.com/KlebersonDuarte/weather-currency-api)
+  (a separate Node/Express repo), via its own `security.yml` plus an added Trivy
+  **image** scan. The code, dependencies and DAST came back clean; the real,
+  fixable finding was in the container image (npm-bundled `tar` and Alpine
+  packages with HIGH CVEs), fixed in the Dockerfile — image scan then reported
+  zero HIGH/CRITICAL. A clean result on good code, with one genuine fix.
 
-Next: apply the reusable pipeline to a real project and fix the findings
-(Part 6).
+Next: a STRIDE threat model (Part 7).
