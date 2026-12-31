@@ -85,8 +85,8 @@ the author's own code. Never against third-party systems. See [ETHICS.md](ETHICS
   itself (supply chain), grounded in the repo's real configuration. It credits
   the existing controls (SHA/digest pinning, least-privilege token, `pull_request`
   not `pull_request_target`), and the hardening it surfaced was applied: per-job
-  `timeout-minutes` and a `concurrency` cap. The top residual risk — `main` is
-  not a protected branch, so the gate is still advisory — is documented as a
-  recommended follow-up.
+  `timeout-minutes` and a `concurrency` cap. Its top residual risk is now closed:
+  `main` is a protected branch requiring all five security checks (admins
+  included), so the gate is enforced, not advisory.
 
 This completes the planned MVP (Parts 1–7).
