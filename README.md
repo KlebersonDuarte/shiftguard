@@ -42,8 +42,9 @@ push / pull request
 4. Dynamic analysis (OWASP ZAP baseline) against a running sample app in CI.
 5. SARIF findings aggregator in Go that merges every tool's output into one
    report and job summary.
-6. Apply the pipeline to a real project and fix the findings. ← current
-7. Threat modeling (STRIDE) of one project.
+6. Apply the pipeline to a real project and fix the findings.
+7. Threat modeling (STRIDE) of the pipeline — see
+   [THREAT_MODEL.md](THREAT_MODEL.md). ← current
 
 ## Scope and ethics
 
@@ -80,5 +81,12 @@ the author's own code. Never against third-party systems. See [ETHICS.md](ETHICS
   fixable finding was in the container image (npm-bundled `tar` and Alpine
   packages with HIGH CVEs), fixed in the Dockerfile — image scan then reported
   zero HIGH/CRITICAL. A clean result on good code, with one genuine fix.
+- **Part 7 complete:** a STRIDE [threat model](THREAT_MODEL.md) of the pipeline
+  itself (supply chain), grounded in the repo's real configuration. It credits
+  the existing controls (SHA/digest pinning, least-privilege token, `pull_request`
+  not `pull_request_target`), and the hardening it surfaced was applied: per-job
+  `timeout-minutes` and a `concurrency` cap. The top residual risk — `main` is
+  not a protected branch, so the gate is still advisory — is documented as a
+  recommended follow-up.
 
-Next: a STRIDE threat model (Part 7).
+This completes the planned MVP (Parts 1–7).

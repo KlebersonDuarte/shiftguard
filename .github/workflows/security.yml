@@ -9,6 +9,10 @@ permissions:
   contents: read
   security-events: write
 
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   GITLEAKS_VERSION: "8.24.3"
 
@@ -16,6 +20,7 @@ jobs:
   secrets:
     name: Secret scan (Gitleaks)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Install gitleaks
@@ -35,6 +40,7 @@ jobs:
   sast:
     name: SAST (Semgrep)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Semgrep scan
@@ -61,6 +67,7 @@ jobs:
   deps:
     name: Dependency scan (Trivy SCA)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       TRIVY: aquasec/trivy@sha256:ab70a02200597efa04748f210f793936eb647cbcdb0ea69cc30b226d6f5a22c7
     steps:
@@ -93,6 +100,7 @@ jobs:
   dast:
     name: Dynamic scan (ZAP baseline)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       ZAP: ghcr.io/zaproxy/zaproxy@sha256:fe2488fefce791fb4cb8588a19b0a3b055f50c66fb6fb729e0f91e3a2c9d88d8
     steps:
@@ -115,6 +123,7 @@ jobs:
   report:
     name: Aggregate findings
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs: [secrets, sast, deps, dast]
     if: always()
     steps:
